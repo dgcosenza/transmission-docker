@@ -1,0 +1,34 @@
+services:
+  transmission:
+    image: dgcosenza/transmission:latest
+    container_name: transmission
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:9091:9091"
+      - "51413:51413/tcp"
+      - "51413:51413/udp"
+    environment:
+      TZ: "Etc/UTC"
+      RPCPORT: "9091"
+      PEERPORT: "51413"
+      TR_USER: "admin"
+      TR_PASS_FILE: "/run/secrets/transmission_password"
+    secrets:
+      - transmission_password
+    volumes:
+      - transmission_config:/config
+      - transmission_downloads:/downloads
+      - transmission_watch:/watch
+
+secrets:
+  transmission_password:
+    file: ./secrets/transmission_password.txt
+
+volumes:
+  transmission_config:
+  transmission_downloads:
+  transmission_watch:
