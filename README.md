@@ -49,7 +49,8 @@ A hardened, rootless multi-arch **Transmission** BitTorrent daemon and WebUI con
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 45.0 MB, arm64: 138.8 MB` |
 | Last verified build (UTC) | `2026-11-28` |
-| GHCR mirror | `ghcr.io/dgcosenza/transmission@sha256:f44686ee833813a34556311191f39adacc4a8ed00f260d93381cf386b10a1192` |
+| Published multi-arch digest | `dgcosenza/transmission@sha256:0521a037caaf0931f19ffe7fdb01b114f40437a3f67b088fc3e974bdf6dfebe0` |
+| GHCR mirror | `ghcr.io/dgcosenza/transmission@sha256:0521a037caaf0931f19ffe7fdb01b114f40437a3f67b088fc3e974bdf6dfebe0` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 <!-- versions:end -->
