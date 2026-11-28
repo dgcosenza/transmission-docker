@@ -46,8 +46,11 @@ A hardened, rootless multi-arch **Transmission** BitTorrent daemon and WebUI con
 | Transmission | `4.1.0` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
+| Uncompressed size (per arch) | `amd64: 45.0 MB, arm64: 138.8 MB` |
+| Last verified build (UTC) | `2026-11-28` |
+| GHCR mirror | `ghcr.io/dgcosenza/transmission@sha256:6bb380091fec77a0060f0e45ed1911fa3d64cee14fc555d73e6843f50a8f1f0d` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 <!-- versions:end -->
 
 ## Supported Tags
