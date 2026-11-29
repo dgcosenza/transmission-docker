@@ -7,7 +7,12 @@ fi
 
 CFG_DIR="/config"
 if [ ! -w "${CFG_DIR}" ]; then
-  echo "WARN: ${CFG_DIR} is not writable by uid $(id -u):$(id -g) (host bind-mount likely owned by root; run 'chown -R 1000:1000 ./config ./downloads ./watch' on host). Falling back to /tmp/transmission-config." >&2
+  if awk -v d="${CFG_DIR}" '$2 == d {f=1} END {exit !f}' /proc/mounts 2>/dev/null && [ "${ALLOW_EPHEMERAL_FALLBACK:-false}" != "true" ]; then
+    echo "ERROR: Mounted volume ${CFG_DIR} is not writable by UID $(id -u):GID $(id -g)." >&2
+    echo "Fix: run 'chown -R $(id -u):$(id -g) <host_config_dir>' or use Docker named volumes (or set ALLOW_EPHEMERAL_FALLBACK=true)." >&2
+    exit 1
+  fi
+  echo "WARN: ${CFG_DIR} is not writable by uid $(id -u):$(id -g); using ephemeral /tmp/transmission-config." >&2
   CFG_DIR="/tmp/transmission-config"
   mkdir -p "${CFG_DIR}"
 fi
