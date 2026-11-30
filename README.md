@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/transmission-docker?logo=github)](https://github.com/dgcosenza/transmission-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/transmission?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/transmission)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/transmission/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/transmission)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/transmission-docker/pkgs/container/transmission)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/transmission-docker/pkgs/container/transmission)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/transmission-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-GPL--2.0--or--later-green?logo=opensourceinitiative&logoColor=white)](https://github.com/transmission/transmission/blob/main/COPYING)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/transmission-docker?logo=github)](https://github.com/dgcosenza/transmission-docker/issues)
@@ -33,6 +33,7 @@ A hardened, rootless multi-arch **Transmission** BitTorrent daemon and WebUI con
 
 - **Docker Hub:** [`dgcosenza/transmission`](https://hub.docker.com/r/dgcosenza/transmission)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/transmission`](https://github.com/dgcosenza/transmission-docker/pkgs/container/transmission) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/transmission`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/transmission-docker`](https://github.com/dgcosenza/transmission-docker)
 
 ## Overview
@@ -51,6 +52,7 @@ A hardened, rootless multi-arch **Transmission** BitTorrent daemon and WebUI con
 | Last verified build (UTC) | `2026-11-29` |
 | Published multi-arch digest | `dgcosenza/transmission@sha256:c32fcf8995386a91e9c404f0e55a6274687c16ec3ab5c025cc6320640fb39ec7` |
 | GHCR mirror | `ghcr.io/dgcosenza/transmission@sha256:c32fcf8995386a91e9c404f0e55a6274687c16ec3ab5c025cc6320640fb39ec7` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/transmission@sha256:c32fcf8995386a91e9c404f0e55a6274687c16ec3ab5c025cc6320640fb39ec7` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 <!-- versions:end -->
@@ -179,7 +181,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/transmission:loca
 
 ## Update Policy
 
-[`.github/workflows/daily.yml`](https://github.com/dgcosenza/transmission-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:29 UTC** with `--no-cache`: refreshes the `debian:13.8-slim` digest and OS security patches, runs smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`, publishes identical Cosign-signed SLSA L3 digests to Docker Hub and GHCR (plus optional Quay.io, GitLab, Codeberg, and Amazon ECR Public mirrors when configured), creates a signed GitHub Release, syncs docs & Docker Hub overview, and manages a single `ci-failure` issue.
+[`.github/workflows/daily.yml`](https://github.com/dgcosenza/transmission-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:29 UTC** with `--no-cache`: refreshes the `debian:13.8-slim` digest and OS security patches, runs smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`, publishes identical Cosign-signed SLSA L3 digests to Docker Hub, GHCR, and GitLab Container Registry, creates a signed GitHub Release, syncs docs & Docker Hub overview, and manages a single `ci-failure` issue.
 
 ## Design Decisions
 
