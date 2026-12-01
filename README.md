@@ -33,7 +33,7 @@ A hardened, rootless multi-arch **Transmission** BitTorrent daemon and WebUI con
 
 - **Docker Hub:** [`dgcosenza/transmission`](https://hub.docker.com/r/dgcosenza/transmission)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/transmission`](https://github.com/dgcosenza/transmission-docker/pkgs/container/transmission) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/transmission`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/transmission`](https://gitlab.com/dgcosenza/containers/container_registry/13089934) (identical signed digest)
 - **Source Repository:** [`dgcosenza/transmission-docker`](https://github.com/dgcosenza/transmission-docker)
 
 ## Overview
@@ -58,6 +58,8 @@ A hardened, rootless multi-arch **Transmission** BitTorrent daemon and WebUI con
 <!-- versions:end -->
 
 ## Supported Tags
+
+Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/transmission`), **GHCR** (`ghcr.io/dgcosenza/transmission`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/transmission`).
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -162,6 +164,8 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/transmission-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   ghcr.io/dgcosenza/transmission:latest
+
+# Identical signed digests are also verifiable on Docker Hub (dgcosenza/transmission:latest) and GitLab (registry.gitlab.com/dgcosenza/containers/transmission:latest)
 
 gh attestation verify oci://ghcr.io/dgcosenza/transmission:latest --owner dgcosenza
 ```
