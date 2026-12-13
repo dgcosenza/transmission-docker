@@ -49,10 +49,10 @@ A hardened, rootless multi-arch **Transmission** BitTorrent daemon and WebUI con
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 44.5 MB, arm64: 133.9 MB` |
-| Last verified build (UTC) | `2026-12-12` |
-| Published multi-arch digest | `dgcosenza/transmission@sha256:1adef9afd57bad23f350b8ad599833e6535cab5db297631bb4c4b81a0107a0aa` |
-| GHCR mirror | `ghcr.io/dgcosenza/transmission@sha256:1adef9afd57bad23f350b8ad599833e6535cab5db297631bb4c4b81a0107a0aa` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/transmission@sha256:1adef9afd57bad23f350b8ad599833e6535cab5db297631bb4c4b81a0107a0aa` |
+| Last verified build (UTC) | `2026-12-13` |
+| Published multi-arch digest | `dgcosenza/transmission@sha256:b371566556fcf0e1c5d6eff9279bcea52ca80807f4bb6bdba60ab7e7aa53e38c` |
+| GHCR mirror | `ghcr.io/dgcosenza/transmission@sha256:b371566556fcf0e1c5d6eff9279bcea52ca80807f4bb6bdba60ab7e7aa53e38c` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/transmission@sha256:b371566556fcf0e1c5d6eff9279bcea52ca80807f4bb6bdba60ab7e7aa53e38c` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 <!-- versions:end -->
