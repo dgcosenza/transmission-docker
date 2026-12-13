@@ -13,7 +13,7 @@ trap cleanup EXIT
 
 VER="$(docker run --rm "$IMAGE" transmission-daemon --version 2>&1 | head -1)"
 echo "Transmission version: ${VER}"
-printf '%s' "$VER" | grep -qE 'transmission-daemon [0-9]+\.'
+grep -qE 'transmission-daemon [0-9]+\.' <<< "$VER"
 
 docker volume create "$VOL_CFG" >/dev/null
 docker volume create "$VOL_DL" >/dev/null
