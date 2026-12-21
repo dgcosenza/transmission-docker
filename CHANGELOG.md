@@ -5,6 +5,18 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [4.1.0] — 2026-12-21
+
+### Automated Daily Build
+- Verified components: Transmission `4.1.0`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - Refreshed debian:trixie-slim base image digest.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (19 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/transmission@sha256:ce3049dc4b298c6db2f1e3ba3c498460382d4b3ce46e9aa852523bc5f83f909e` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [4.1.0] — 2026-12-20
 
 ### Automated Daily Build
